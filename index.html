@@ -12,7 +12,7 @@
     #searchBar:focus { border-color: #6c5ce7; }
     .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
-    .card { background: #181a27; border-radius: 12px; overflow: hidden; text-decoration: none; color: white; transition: transform 0.2s, border-color 0.2s; border: 1px solid #2d3047; cursor: pointer; }
+    .card { background: #181a27; border-radius: 12px; overflow: hidden; text-decoration: none; color: white; transition: transform 0.2s, border-color 0.2s; border: 1px solid #2d3047; }
     .card:hover { transform: translateY(-5px); border-color: #6c5ce7; }
     .thumb { height: 130px; background: linear-gradient(135deg, #6c5ce7, #00cec9); display: flex; align-items: center; justify-content: center; font-size: 46px; }
     .title { padding: 14px; font-weight: bold; text-align: center; }
@@ -27,25 +27,14 @@
   <div class="container">
     <h2>All Games</h2>
     <div class="grid" id="gameGrid">
-      <a class="card" href="obby.html">
-        <div class="thumb">🏁</div>
-        <div class="title">Obby Roads</div>
-      </a>
-
-      <div class="card" onclick="openGame('https://ghp1tallteam.github.io/')">
+      <a class="card" href="smashkarts.html">
         <div class="thumb">🏎️</div>
         <div class="title">Smash Karts</div>
-      </div>
+      </a>
     </div>
   </div>
 
   <script>
-    function openGame(url) {
-      const win = window.open('about:blank', '_blank');
-      win.opener = null;
-      win.location.href = url;
-    }
-
     function filterGames() {
       const input = document.getElementById('searchBar').value.toLowerCase();
       document.querySelectorAll('.card').forEach(card => {
