@@ -2,22 +2,62 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Smash Karts - GrumpyGames</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrumpyGames</title>
   <style>
-    body { margin: 0; background: #0c0d14; color: white; font-family: Arial, sans-serif; display: flex; flex-direction: column; height: 100vh; }
-    .topbar { background: #181a27; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #6c5ce7; }
-    a { color: #a29bfe; text-decoration: none; font-weight: bold; }
-    button { background: #6c5ce7; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    button:hover { background: #5a4bd1; }
-    iframe { flex: 1; width: 100%; border: none; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #0c0d14; color: white; }
+    header { background: #181a27; padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #6c5ce7; flex-wrap: wrap; gap: 15px; }
+    header h1 { margin: 0; font-size: 24px; color: #a29bfe; letter-spacing: 1px; }
+    #searchBar { background: #0c0d14; border: 1px solid #2d3047; color: white; padding: 10px 16px; border-radius: 20px; font-size: 14px; width: 240px; outline: none; }
+    #searchBar:focus { border-color: #6c5ce7; }
+    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+    .card { background: #181a27; border-radius: 12px; overflow: hidden; text-decoration: none; color: white; transition: transform 0.2s, border-color 0.2s; border: 1px solid #2d3047; }
+    .card:hover { transform: translateY(-5px); border-color: #6c5ce7; }
+    .thumb { height: 130px; background: linear-gradient(135deg, #6c5ce7, #00cec9); display: flex; align-items: center; justify-content: center; font-size: 46px; }
+    .title { padding: 14px; font-weight: bold; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="index.html">← Back to GrumpyGames</a>
-    <span>Smash Karts</span>
-    <button onclick="document.getElementById('gameframe').requestFullscreen()">⛶ Fullscreen</button>
+  <header>
+    <h1>🎮 GRUMPYGAMES</h1>
+    <input type="text" id="searchBar" placeholder="Search games..." onkeyup="filterGames()">
+  </header>
+
+  <div class="container">
+    <h2>All Games</h2>
+    <div class="grid" id="gameGrid">
+      <a class="card" href="snake.html">
+        <div class="thumb">🐍</div>
+        <div class="title">Neon Snake</div>
+      </a>
+
+      <a class="card" href="smashkarts.html">
+        <div class="thumb">🏎️</div>
+        <div class="title">Smash Karts</div>
+      </a>
+
+      <a class="card" href="breakout.html">
+        <div class="thumb">🧱</div>
+        <div class="title">Brick Breaker</div>
+      </a>
+
+      <a class="card" href="chess.html">
+        <div class="thumb">♟️</div>
+        <div class="title">Chess</div>
+      </a>
+    </div>
   </div>
-  <iframe id="gameframe" src="https://ghp2smashkarts.github.io/" allowfullscreen></iframe>
+
+  <script>
+    function filterGames() {
+      const input = document.getElementById('searchBar').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const title = card.querySelector('.title').textContent.toLowerCase();
+        card.style.display = title.includes(input) ? 'block' : 'none';
+      });
+    }
+  </script>
 </body>
 </html>
